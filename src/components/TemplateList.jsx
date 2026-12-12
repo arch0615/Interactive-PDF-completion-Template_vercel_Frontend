@@ -5,12 +5,14 @@ import PDFPage1 from './PDFPage1';
 import Template2Page1 from './Template2Page1';
 import Template3Page1 from './Template3Page1';
 import Template4Page1 from './Template4Page1';
+import Template5Page1 from './Template5Page1';
 import { initialState } from '../hooks/useFormData';
 import t2Logo from '../assets/t2-logo.png';
 
 import { initialStateT2 } from '../hooks/useFormDataTemplate2';
 import { initialStateT3 } from '../hooks/useFormDataTemplate3';
 import { initialStateT4 } from '../hooks/useFormDataTemplate4';
+import { initialStateT5 } from '../hooks/useFormDataTemplate5';
 
 const API_BASE = `${(import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')}/api`;
 
@@ -83,6 +85,44 @@ function FormPreview({ templateId }) {
             </div>
             <Template4Page1
               formData={initialStateT4}
+              updateField={noop}
+              updateNested={noop}
+              updateServiceRow={noop}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (templateId === 'template-5') {
+    return (
+      <div className="template-preview-wrapper">
+        <div className="template-preview-scaler">
+          <div className="pdf-page template-preview-page">
+            <div className="pdf-header">
+              <div className="pdf-logo">
+                <div className="logo-graphic">
+                  <div className="logo-tri-striped" />
+                  <div className="logo-tri-solid" />
+                </div>
+                <div className="logo-text">
+                  <strong>NATIONWIDE WASTE &amp; RECYCLING</strong>
+                  <span>RETHINKING THE FUTURE OF WASTE</span>
+                </div>
+              </div>
+              <div className="pdf-company-info">
+                <strong>Nationwide Waste &amp; Recycling Limited</strong>
+                <span>28 Dunkirk Road, Southport PR8 4RQ</span>
+                <span className="link">admin@nationwidewasteandrecycling.co.uk</span>
+                <span>Tel: 0800 1123443</span>
+              </div>
+            </div>
+            <div className="pdf-license">
+              Registered Waste Carriers License No. CBDU620435
+            </div>
+            <Template5Page1
+              formData={initialStateT5}
               updateField={noop}
               updateNested={noop}
               updateServiceRow={noop}
