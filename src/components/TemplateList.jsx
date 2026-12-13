@@ -107,19 +107,19 @@ function FormPreview({ templateId }) {
                   <div className="logo-tri-solid" />
                 </div>
                 <div className="logo-text">
-                  <strong>NATIONWIDE WASTE &amp; RECYCLING</strong>
+                  <strong>HPK RECYCLING</strong>
                   <span>RETHINKING THE FUTURE OF WASTE</span>
                 </div>
               </div>
               <div className="pdf-company-info">
-                <strong>Nationwide Waste &amp; Recycling Limited</strong>
+                <strong>HPK Recycling Limited</strong>
                 <span>28 Dunkirk Road, Southport PR8 4RQ</span>
-                <span className="link">admin@nationwidewasteandrecycling.co.uk</span>
-                <span>Tel: 0800 1123443</span>
+                <span className="link">admin@hpk-recycling.co.uk</span>
+                <span>Tel: 0800 677 1963</span>
               </div>
             </div>
             <div className="pdf-license">
-              Registered Waste Carriers License No. CBDU620435
+              Registered Waste Carriers License No. CBDU 448313
             </div>
             <Template5Page1
               formData={initialStateT5}
