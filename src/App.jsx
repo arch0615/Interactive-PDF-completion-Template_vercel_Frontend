@@ -319,12 +319,12 @@ function Template4Form() {
   );
 }
 
-function Template5Form() {
+function Template5Form({ templateId = 'template-5' }) {
   const [currentPage, setCurrentPage] = useState(1);
   const {
     formData, isSubmitting, isPreviewing, previewUrl, downloadUrl, error,
     updateField, updateNested, updateServiceRow, previewForm, submitForm, resetForm,
-  } = useFormDataTemplate5();
+  } = useFormDataTemplate5(templateId);
 
   useEffect(() => { previewForm(); }, []);
 
@@ -388,6 +388,11 @@ function Template5Form() {
   );
 }
 
+// Same form as Template 5; the server appends different contract pages
+function Template6Form() {
+  return <Template5Form templateId="template-6" />;
+}
+
 function App() {
   const { templateId } = useParams();
   const navigate = useNavigate();
@@ -400,6 +405,8 @@ function App() {
     ? Template4Form
     : templateId === 'template-5'
     ? Template5Form
+    : templateId === 'template-6'
+    ? Template6Form
     : Template1Form;
 
   return (

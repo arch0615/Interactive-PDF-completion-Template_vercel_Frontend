@@ -120,7 +120,8 @@ export const initialStateT5 = {
   customerDate: '',
 };
 
-export function useFormDataTemplate5() {
+// Also used by Template 6, which has the same form but a different PDF appendix
+export function useFormDataTemplate5(templateId = 'template-5') {
   const [formData, setFormData] = useState(initialStateT5);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
@@ -155,21 +156,21 @@ export function useFormDataTemplate5() {
       if (previewUrl && previewUrl.startsWith('blob:')) {
         URL.revokeObjectURL(previewUrl);
       }
-      const blobUrl = await previewPdf({ ...formData, _templateId: 'template-5' });
+      const blobUrl = await previewPdf({ ...formData, _templateId: templateId });
       setPreviewUrl(blobUrl);
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to generate preview');
     } finally {
       setIsPreviewing(false);
     }
-  }, [formData, previewUrl]);
+  }, [formData, previewUrl, templateId]);
 
   const submitForm = useCallback(async () => {
     setIsSubmitting(true);
     setError(null);
     setDownloadUrl(null);
     try {
-      const res = await generatePdf({ ...formData, _templateId: 'template-5' });
+      const res = await generatePdf({ ...formData, _templateId: templateId });
       if (res.data.success) {
         const url = getDownloadUrl(res.data.filename);
         setDownloadUrl(url);
@@ -187,7 +188,7 @@ export function useFormDataTemplate5() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [formData]);
+  }, [formData, templateId]);
 
   const resetForm = useCallback(() => {
     if (previewUrl && previewUrl.startsWith('blob:')) {

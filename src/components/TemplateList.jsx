@@ -95,7 +95,7 @@ function FormPreview({ templateId }) {
     );
   }
 
-  if (templateId === 'template-5') {
+  if (templateId === 'template-5' || templateId === 'template-6') {
     return (
       <div className="template-preview-wrapper">
         <div className="template-preview-scaler">
